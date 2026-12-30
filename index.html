@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="rccg" content="RCCGPAGEPASTEURS">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#1f3864">
+<link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
+<title>Rapport mensuel – RCCG Congo</title>
+<style>
+  :root { --bleu: #1f3864; --or: #b8860b; --teinte: #e6ebf5; --fond: #f5f7fb; --encre: #1b2a41; --doux: #55607a; --trait: #cfd8e8; --ok: #1f7a4d; --okf: #e3f4ea; --att: #8a5200; --attf: #fff4e0; --mal: #a3262f; --malf: #fdecea; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--encre); font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+  header { background: var(--teinte); border-bottom: 4px solid var(--or); }
+  header > div, main { max-width: 560px; margin: 0 auto; padding: 12px 16px; }
+  header > div { display: flex; align-items: center; gap: 12px; }
+  header img { width: 44px; height: 44px; } header b { display: block; color: var(--bleu); font-size: 18px; line-height: 1.2; } header span { color: var(--doux); font-size: 14px; }
+  main { padding-bottom: 60px; }
+  h1 { font-size: 24px; line-height: 1.2; color: var(--bleu); margin: 10px 0 6px; } h2 { font-size: 18px; color: var(--bleu); margin: 22px 0 6px; }
+  p { margin: 6px 0 12px; } .doux { color: var(--doux); font-size: 15px; }
+  label { display: block; font-weight: 600; margin: 16px 0 4px; } label small, .aide { display: block; font-weight: 400; color: var(--doux); font-size: 14.5px; }
+  input[type=text], select, textarea { width: 100%; font: inherit; font-size: 19px; min-height: 52px; padding: 10px 12px; border: 1.5px solid #9aa8c2; border-radius: 10px; background: #fff; color: var(--encre); }
+  input.nb { font-variant-numeric: tabular-nums; } textarea { min-height: 110px; font-size: 17px; }
+  input:focus, select:focus, textarea:focus, button:focus-visible { outline: 3px solid rgba(184,134,11,.55); outline-offset: 1px; }
+  .faux { border-color: var(--mal) !important; background: #fffafa !important; }
+  button { font: inherit; font-weight: 700; min-height: 52px; padding: 10px 18px; border-radius: 10px; border: 1.5px solid var(--bleu); background: #fff; color: var(--bleu); cursor: pointer; }
+  button.pri { background: var(--bleu); color: #fff; } button:disabled { opacity: .55; } button.lien { border: 0; background: none; padding: 4px 0; min-height: 44px; text-decoration: underline; font-weight: 600; }
+  .pied { display: flex; gap: 10px; margin-top: 24px; } .pied .pri { flex: 1; } .pile { display: grid; gap: 10px; margin-top: 18px; }
+  .etapes { display: flex; gap: 6px; margin: 6px 0 4px; } .etapes i { flex: 1; height: 6px; border-radius: 3px; background: var(--trait); } .etapes i.on { background: var(--or); }
+  .quoi { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; color: var(--doux); font-size: 15px; } .quoi b { color: var(--bleu); }
+  .du { background: var(--bleu); color: #fff; border-radius: 12px; padding: 14px 16px; margin: 20px 0 0; } .du b { display: block; font-size: 30px; line-height: 1.15; font-variant-numeric: tabular-nums; } .du span { font-size: 15px; }
+  .av { border-radius: 10px; padding: 12px 14px; margin: 14px 0; font-size: 16px; } .av.ok { background: var(--okf); color: #14573a; } .av.att { background: var(--attf); color: #6d4100; } .av.mal { background: var(--malf); color: #8a1f27; }
+  dl { display: grid; grid-template-columns: 1fr auto; gap: 0; margin: 8px 0; background: #fff; border: 1px solid var(--trait); border-radius: 12px; } dt, dd { padding: 9px 14px; margin: 0; border-bottom: 1px solid var(--trait); } dd { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  dt:nth-last-of-type(1), dd:last-child { border-bottom: 0; }
+  .recu { background: #fff; border: 1px solid var(--trait); border-top: 5px solid var(--ok); border-radius: 12px; padding: 16px; } .recu.att { border-top-color: var(--or); } .recu .num { font-size: 18px; font-weight: 700; color: var(--bleu); overflow-wrap: anywhere; }
+  .grand { font-size: 22px; font-weight: 700; color: var(--bleu); line-height: 1.25; }
+  .photo { border: 2px dashed #9aa8c2; border-radius: 12px; padding: 16px; background: #fff; text-align: center; } .photo img { max-width: 100%; max-height: 220px; border-radius: 8px; display: block; margin: 0 auto 10px; }
+  .cache { display: none !important; } input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  label.bt { display: inline-block; margin: 0; padding: 13px 18px; border: 1.5px solid var(--bleu); border-radius: 10px; color: var(--bleu); font-weight: 700; cursor: pointer; } input[type=file]:focus + label.bt { outline: 3px solid rgba(184,134,11,.55); }
+  label.coche { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; } label.coche input { width: 24px; height: 24px; margin: 1px 0 0; flex: none; }
+</style>
+</head>
+<body>
+<header><div><img src="logo.png" alt=""><div><b>Rapport mensuel</b><span>RCCG Congo – Secrétariat national</span></div></div></header>
+<main id="m" aria-live="polite"><p>Ouverture…</p></main>
+<script src="config.js"></script>
+<script>
+'use strict';
+var URL_APP = window.RCCG_APP || '', M = document.getElementById('m');
+/* mémoire du téléphone : petits textes dans localStorage, envois en attente (avec photo) dans IndexedDB */
+function lire(k, d) { try { var v = localStorage.getItem('rccg_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+function garder(k, v) { try { if (v === null) localStorage.removeItem('rccg_' + k); else localStorage.setItem('rccg_' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+function code() { var a = new Uint8Array(12); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+var _mem = {}, _base = null;
+function base() {
+  if (_base) return _base;
+  _base = new Promise(function (ok) {
+    try { var r = indexedDB.open('rccg', 1); r.onupgradeneeded = function () { r.result.createObjectStore('file', { keyPath: 'id' }); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { ok(null); }; } catch (e) { ok(null); }
+  });
+  return _base;
+}
+function op(mode, fn) { return base().then(function (b) { if (!b) return null; return new Promise(function (ok, ko) { var t = b.transaction('file', mode), r = fn(t.objectStore('file')); t.oncomplete = function () { ok(r.result); }; t.onerror = t.onabort = function () { ko(t.error); }; }); }); }
+function fileAjouter(x) { _mem[x.id] = x; return op('readwrite', function (s) { return s.put(x); }).catch(function () { return null; }); }
+function fileRetirer(id) { delete _mem[id]; return op('readwrite', function (s) { return s.delete(id); }).catch(function () {}); }
+function fileListe() { return op('readonly', function (s) { return s.getAll(); }).catch(function () { return []; }).then(function (l) { var o = {}; (l || []).forEach(function (x) { o[x.id] = x; }); Object.keys(_mem).forEach(function (k) { o[k] = _mem[k]; }); return Object.keys(o).map(function (k) { return o[k]; }).sort(function (a, b) { return a.t - b.t; }); }); }
+
+/* lien : le code du lien suit le signe #. Il est gardé pour les prochaines ouvertures. */
+var JETON = (location.hash || '').replace(/^#/, '').replace(/[^\w]/g, '');
+if (JETON) garder('jeton', JETON); else JETON = lire('jeton', '');
+var APPAREIL = lire('appareil', ''); if (!APPAREIL) { APPAREIL = code(); garder('appareil', APPAREIL); }
+var CFG = lire('cfg', null), B = null, PHOTO = null, ECRAN = '';
+
+function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+function f(n) { return String(Math.round(Math.abs(n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f'); }
+function nb(t) { var x = String(t === undefined ? '' : t).replace(/[^\d]/g, ''); return x === '' ? null : Number(x); }
+function jour(iso) { var p = iso.split('-'); return Number(p[2]) + ' ' + ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'][p[1] - 1] + ' ' + p[0]; }
+function par(c) { return CFG && CFG.paroisses.filter(function (p) { return p.code === c; })[0]; }
+function el(id) { return document.getElementById(id); }
+function vue(nom, h) { ECRAN = nom; M.innerHTML = h; window.scrollTo(0, 0); }
+
+/* ---------- National ---------- */
+function appeler(msg) {
+  var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, 90000);
+  msg = Object.assign({ page: 1, jeton: JETON }, msg);
+  return fetch(URL_APP, { method: 'POST', body: JSON.stringify(msg), redirect: 'follow', signal: c ? c.signal : undefined }) // texte simple : pas de demande préalable du navigateur
+    .then(function (r) { if (!r.ok) throw new Error('réseau'); return r.json(); })
+    .then(function (r) { clearTimeout(t); if (r.ok) return r; var e = new Error(r.erreur || 'Erreur'); e.definitif = !!r.definitif; throw e; }, function (e) { clearTimeout(t); throw e; });
+}
+function charger() {
+  return appeler({ action: 'config' }).then(function (c) { CFG = c; garder('cfg', c); return true; });
+}
+function cfgValable() { return CFG && CFG.valableJusqu && new Date() <= new Date(CFG.valableJusqu + 'T23:59:59'); }
+
+/* ---------- Envois : un envoi reste dans le téléphone jusqu'au reçu du National ---------- */
+var envoiEnCours = false;
+function vider() {
+  if (envoiEnCours) return Promise.resolve();
+  envoiEnCours = true;
+  return fileListe().then(function (l) {
+    return l.filter(function (x) { return !x.refus; }).reduce(function (p, x) { return p.then(function (go) {
+      if (!go) return false;
+      return appeler(x.msg).then(function (r) { noter(x, r); return fileRetirer(x.id).then(function () { return true; }); }, function (e) {
+        if (e.definitif) { x.refus = e.message; return fileAjouter(x).then(function () { return true; }); }
+        return false; // pas de réseau : on réessaiera
+      });
+    }); }, Promise.resolve(true));
+  }).catch(function () {}).then(function () { envoiEnCours = false; if (ECRAN === 'accueil' || ECRAN === 'envoi') accueil(); });
+}
+function noter(x, r) {
+  var h = lire('recus', []).filter(function (y) { return y.envoi !== x.msg.envoi; });
+  var a = lire('recus', []).filter(function (y) { return y.envoi === x.msg.envoi; })[0] || {};
+  h.unshift({ envoi: x.msg.envoi, code: x.code, paroisse: r.paroisse, mois: r.mois, libelle: x.libelle, recu: r.recu, attente: r.attente, du: r.du, verse: r.verse, piece: r.piece, v: x.msg.v || a.v, le: a.le || Date.now() });
+  garder('recus', h.slice(0, 12));
+}
+setInterval(function () { if (document.visibilityState !== 'hidden') fileListe().then(function (l) { if (l.some(function (x) { return !x.refus; })) vider(); }); }, 30000);
+window.addEventListener('online', vider);
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') fileListe().then(function (l) { if (l.length) vider(); }); });
+
+/* ---------- Écrans ---------- */
+function accueil(message) {
+  if (!CFG) return;
+  var c = lire('paroisse', ''), p = par(c);
+  if (!p) return choisir();
+  return fileListe().then(function (file) {
+    var mois = CFG.mois, h = '<h1>' + esc(p.nom) + '</h1><p>Rapport de <b>' + esc(mois.libelle) + '</b>, à envoyer avant le ' + jour(mois.echeance) + '.</p>' + (message ? '<div class="av mal">' + esc(message) + '</div>' : '');
+    file.forEach(function (x) {
+      var quoi = (x.msg.action === 'piece' ? 'Photo du rapport' : 'Rapport') + ' de ' + x.nom + ' (' + x.libelle + ')';
+      h += x.refus ? '<div class="av mal"><b>' + esc(quoi) + ' : non accepté.</b><br>' + esc(x.refus) + '<br><button class="lien" data-rep="' + esc(x.id) + '">' + (x.msg.v ? 'Reprendre le rapport' : 'Retirer') + '</button></div>'
+        : '<div class="av att"><b>' + esc(quoi) + ' : en attente de réseau.</b><br>Il est gardé dans ce téléphone et partira dès que la connexion revient. Gardez cette page ouverte ou rouvrez-la plus tard.<br><button class="lien" data-env>Envoyer maintenant</button></div>';
+    });
+    var att = file.some(function (x) { return x.code === c && x.msg.action === 'envoyer' && x.msg.mois === mois.code && !x.refus; });
+    var r = lire('recus', []).filter(function (x) { return x.code === c && x.mois === mois.code; })[0], br = lire('brouillon', null);
+    if (r) h += '<div class="recu' + (r.attente ? ' att' : '') + '"><div class="grand">' + (r.attente ? 'Reçu, à examiner par le National' : 'Rapport reçu') + '</div>' + (r.attente ? '<p class="doux">Un autre rapport existe déjà pour ce mois. Il reste la référence en attendant.</p>' : '') +
+      '<p>' + esc(r.paroisse) + ' – ' + esc(r.libelle) + '<br>Numéro : <span class="num">' + esc(r.recu) + '</span></p>' + (p.nv ? '' : '<p>Remittance due : <b>' + f(r.du) + ' FCFA</b><br>Versé : <b>' + f(r.verse) + ' FCFA</b>' + (r.du - r.verse > CFG.tolerance ? '<br>Reste à verser : <b>' + f(r.du - r.verse) + ' FCFA</b>' : '') + '</p>') +
+      (r.piece ? '<p>Photo du rapport reçue.</p>' : att || file.some(function (x) { return x.msg.action === 'piece' && x.msg.envoi === r.envoi && !x.refus; }) ? '' : '<div class="av att">Il manque la photo du rapport de la paroisse.</div>' + champPhoto('Envoyer la photo')) + '</div>';
+    h += '<div class="pile">';
+    if (!r && !att) h += '<button class="pri" id="go">' + (br && br.code === c && br.mois === mois.code ? 'Continuer mon rapport' : 'Remplir le rapport') + '</button>';
+    if (r && !att) h += '<button id="corr">Corriger ce rapport</button>';
+    h += '<button class="lien" id="autre">Ce n\'est pas ma paroisse / autre paroisse</button></div>';
+    if (CFG.formulaire && !r && /^https:\/\/(docs\.google\.com|forms\.gle)\//.test(CFG.formulaire)) h += '<p class="doux">Vous préférez le formulaire Google ? <a href="' + esc(CFG.formulaire) + '">Ouvrir le formulaire</a>. Un seul envoi suffit.</p>';
+    vue('accueil', h);
+    if (el('go')) el('go').onclick = function () { B = br && br.code === c && br.mois === mois.code ? br : neuf(c); etape(1); };
+    if (el('corr')) el('corr').onclick = function () { B = neuf(c); B.v = Object.assign({}, r.v || {}); B.corrige = true; B.sansPhoto = !!r.piece; etape(1); };
+    el('autre').onclick = choisir;
+    M.querySelectorAll('[data-env]').forEach(function (b) { b.onclick = function () { b.textContent = 'Envoi…'; b.disabled = true; vider(); }; });
+    M.querySelectorAll('[data-rep]').forEach(function (b) { b.onclick = function () {
+      var x = file.filter(function (y) { return y.id === b.dataset.rep; })[0];
+      fileRetirer(x.id).then(function () { if (!x.msg.v || !par(x.code) || x.msg.mois !== CFG.mois.code) return accueil(); B = neuf(x.code); B.v = x.msg.v; PHOTO = x.msg.fichier || null; garder('paroisse', x.code); etape(1); });
+    }; });
+    if (el('ph')) brancherPhoto(function (ph) {
+      fileAjouter({ id: code(), t: Date.now(), code: c, nom: p.nom, libelle: mois.libelle, msg: { action: 'piece', envoi: r.envoi, appareil: APPAREIL, code: c, fichier: ph } }).then(function () { PHOTO = null; ECRAN = 'accueil'; vider(); accueil(); });
+    });
+  });
+}
+function neuf(c) { PHOTO = null; return { code: c, mois: CFG.mois.code, libelle: CFG.mois.libelle, v: {}, sansPhoto: false }; }
+
+function choisir() {
+  vue('choisir', '<h1>Choisissez votre paroisse</h1><p>Ce téléphone s\'en souviendra.</p><label for="q">Chercher par le nom</label><input type="text" id="q" autocomplete="off"><label for="s">Paroisse</label><select id="s"></select><div class="pile"><button class="pri" id="ok">Continuer</button></div><p id="er" class="av mal cache" role="alert"></p>');
+  var remplir = function () {
+    var n = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }, q = n(el('q').value.trim()), l = CFG.paroisses.filter(function (p) { return !q || n(p.nom).indexOf(q) >= 0; });
+    el('s').innerHTML = (l.length === 1 ? '' : '<option value="">' + (l.length ? 'Choisir (' + l.length + ')' : 'Aucune paroisse avec ce nom') + '</option>') + l.map(function (p) { return '<option value="' + esc(p.code) + '">' + esc(p.nom) + '</option>'; }).join('');
+  };
+  remplir(); el('q').oninput = remplir;
+  el('ok').onclick = function () { var c = el('s').value; if (!c) { el('er').textContent = 'Choisissez votre paroisse dans la liste.'; el('er').classList.remove('cache'); return; } garder('paroisse', c); accueil(); };
+}
+
+/* mêmes questions, mêmes titres et même ordre que le formulaire */
+var Q1 = [['effSemaine', 'Effectif semaine', 'Moyenne du mois.', 1], ['effDimanche', 'Effectif dimanche', 'Moyenne du mois.', 1], ['cellules', 'Nombre de cellules', 'Cellules de maison. Vide = aucune.'], ['ouvriers', 'Ouvriers actifs', 'Personnes qui servent régulièrement dans la paroisse.', 1],
+  ['ames', 'Âmes gagnées', 'Vide = aucune.'], ['baptemes', 'Baptêmes', "Baptêmes d'eau du mois. Vide = aucun."], ['naissances', 'Naissances', 'Vide = aucune.'], ['deces', 'Décès', 'Vide = aucun.'], ['mariages', 'Mariages', 'Vide = aucun.']];
+var Q2 = [['dimesMembres', 'Dîmes des membres'], ['dimesMinistres', 'Dîmes des ministres'], ['actionGrace', 'Action de grâce'], ['slo', "Offrande d'amour du dimanche (SLO)"], ['crm', 'Offrande de la semaine (CRM)'], ['premices', 'Prémices']];
+function due(v, p) { if (p.nv) return 0; var n = function (k) { return nb(v[k]) || 0; }; return Math.round(((n('dimesMembres') + n('dimesMinistres')) * p.t[0] + n('actionGrace') * p.t[1] + n('slo') * p.t[2] + n('crm') * p.t[3] + n('premices') * p.t[4]) * 100) / 100; }
+function champ(q) { var v = nb(B.v[q[0]]); return '<label for="c_' + q[0] + '">' + esc(q[1]) + (q[2] ? '<small>' + esc(q[2]) + '</small>' : '') + '</label><input class="nb" type="text" inputmode="numeric" autocomplete="off" id="c_' + q[0] + '" data-k="' + q[0] + '" value="' + (v === null ? '' : f(v)) + '">'; }
+function sauver() { garder('brouillon', B); }
+function haut(n, titre) { return '<div class="quoi"><b>' + esc(par(B.code).nom) + '</b><span>' + esc(B.libelle) + '</span></div><div class="etapes" role="img" aria-label="Écran ' + n + ' sur 3">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= n ? 'on' : '') + '"></i>'; }).join('') + '</div><h1>' + titre + '</h1>'; }
+function erreur(t, ids) { el('er').innerHTML = t; el('er').classList.remove('cache'); M.querySelectorAll('.faux').forEach(function (x) { x.classList.remove('faux'); }); (ids || []).forEach(function (i) { if (el(i)) el(i).classList.add('faux'); }); if (ids && el(ids[0])) el(ids[0]).focus(); }
+
+function etape(n) {
+  var p = par(B.code), h;
+  if (n === 1) h = haut(1, 'La vie de la paroisse') + Q1.map(champ).join('');
+  if (n === 2) h = haut(2, 'Les recettes du mois') + '<p class="doux">Montants totaux du mois, en FCFA. Écrivez 0 s\'il n\'y a rien eu.</p>' + Q2.map(champ).join('') + (p.nv ? '<div class="av ok">Votre paroisse ne verse pas de remittance pour le moment.</div>' : '<div class="du"><span>Remittance à verser</span><b id="du"></b><span id="calc"></span></div>');
+  if (n === 3) h = haut(3, 'Le versement') + (p.nv ? '' : '<div class="du"><span>Remittance à verser</span><b id="du"></b></div>') + champ(['verse', 'Montant versé à la banque', 'Montant réellement versé sur le compte UBA du National.' + (p.nv ? ' Vide = rien.' : ' Écrivez 0 si rien n\'est encore versé.')]) +
+    '<div id="ec" class="cache"><div class="av att" id="ecT"></div><label for="ex">Expliquez la différence</label><textarea id="ex" maxlength="1200"></textarea></div>' +
+    '<label for="rq">Remarques<small>Besoins, sujets de prière, informations utiles. Facultatif.</small></label><textarea id="rq" maxlength="1200"></textarea>' +
+    '<h2>Photo du rapport</h2>' + (B.sansPhoto ? '<p class="doux">Votre photo a déjà été reçue. Prenez-en une nouvelle seulement si elle a changé.</p>' : '<p class="doux">Le rapport écrit de la paroisse, bien lisible.</p>') + champPhoto('Prendre ou choisir la photo') + (B.sansPhoto ? '' : '<label class="coche"><input type="checkbox" id="tard"' + (B.tard ? ' checked' : '') + '> J\'enverrai la photo plus tard</label>');
+  vue('etape' + n, h + '<p id="er" class="av mal cache" role="alert"></p><div class="pied"><button id="ret">Retour</button><button class="pri" id="sui">' + (n === 3 ? 'Vérifier avant d\'envoyer' : 'Suivant') + '</button></div>');
+  var maj = function () {
+    if (el('du')) el('du').textContent = f(due(B.v, p)) + ' FCFA';
+    if (el('calc')) el('calc').textContent = 'Dîmes ' + Math.round(p.t[0] * 100) + ' %, offrandes ' + Math.round(p.t[2] * 100) + ' %, prémices ' + Math.round(p.t[4] * 100) + ' %';
+    if (el('ec')) { var v = nb(B.v.verse), d = v === null ? 0 : v - due(B.v, p), oui = !p.nv && v !== null && Math.abs(d) > CFG.tolerance; el('ec').classList.toggle('cache', !oui); if (oui) el('ecT').textContent = d < 0 ? 'Il manque ' + f(d) + ' FCFA par rapport à la remittance à verser.' : 'C\'est ' + f(d) + ' FCFA de plus que la remittance à verser.'; }
+  };
+  M.querySelectorAll('input.nb').forEach(function (i) { i.oninput = function () { var v = nb(i.value); if (v !== null && v > 9999999999) v = 9999999999; i.value = v === null ? '' : f(v); B.v[i.dataset.k] = v === null ? '' : v; i.classList.remove('faux'); el('er').classList.add('cache'); sauver(); maj(); }; });
+  if (n === 3) {
+    el('ex').value = B.v.explication || ''; el('rq').value = B.v.observations || '';
+    el('ex').oninput = function () { B.v.explication = el('ex').value; sauver(); }; el('rq').oninput = function () { B.v.observations = el('rq').value; sauver(); };
+    if (el('tard')) el('tard').onchange = function () { B.tard = el('tard').checked; el('er').classList.add('cache'); sauver(); };
+    brancherPhoto(function (ph) { PHOTO = ph; montrerPhoto(); el('er').classList.add('cache'); }); montrerPhoto();
+  }
+  maj();
+  el('ret').onclick = function () { if (n === 1) accueil(); else etape(n - 1); };
+  el('sui').onclick = function () {
+    if (n < 3) {
+      var vides = (n === 1 ? Q1.filter(function (q) { return q[3]; }) : Q2).filter(function (q) { return nb(B.v[q[0]]) === null; });
+      if (vides.length) return erreur('À remplir : ' + esc(vides.map(function (q) { return q[1]; }).join(', ')) + (n === 2 ? '. Écrivez 0 s\'il n\'y a rien eu.' : '.'), vides.map(function (q) { return 'c_' + q[0]; }));
+      return etape(n + 1);
+    }
+    var v = nb(B.v.verse);
+    if (v === null && !p.nv) return erreur('Écrivez le montant versé à la banque (0 si rien n\'est versé).', ['c_verse']);
+    if (!p.nv && Math.abs(v - due(B.v, p)) > CFG.tolerance) { if (!String(B.v.explication || '').trim()) return erreur('Expliquez la différence entre la remittance à verser et le montant versé.', ['ex']); } else B.v.explication = '';
+    if (!PHOTO && !B.sansPhoto && !B.tard) return erreur('Ajoutez la photo du rapport, ou cochez « J\'enverrai la photo plus tard ».');
+    confirmer();
+  };
+}
+
+function confirmer() {
+  var p = par(B.code), d = due(B.v, p);
+  var l = function (q) { return '<dt>' + esc(q[1]) + '</dt><dd>' + f(nb(B.v[q[0]])) + '</dd>'; };
+  vue('confirmer', '<h1>Vérifiez, puis envoyez</h1><div class="av ' + (B.corrige ? 'att' : 'ok') + '"><span class="grand">' + esc(p.nom) + '</span><br>Mois de <b>' + esc(B.libelle) + '</b>' + (B.corrige ? '<br>Cette version remplace votre envoi précédent.' : '') + '</div>' +
+    (p.nv ? '' : '<dl><dt>Remittance à verser</dt><dd>' + f(d) + ' FCFA</dd><dt>Versé à la banque</dt><dd>' + f(nb(B.v.verse)) + ' FCFA</dd></dl>') + (B.v.explication ? '<p><b>Explication :</b> ' + esc(B.v.explication) + '</p>' : '') +
+    '<dl>' + Q1.map(l).join('') + '</dl><dl>' + Q2.map(l).join('') + (p.nv && nb(B.v.verse) ? '<dt>Versé à la banque</dt><dd>' + f(nb(B.v.verse)) + '</dd>' : '') + '</dl><p>' + (PHOTO ? 'Photo du rapport : jointe.' : B.sansPhoto ? 'Photo du rapport : déjà reçue.' : 'Photo du rapport : à envoyer plus tard.') + '</p>' +
+    '<div class="pied"><button id="ret">Modifier</button><button class="pri" id="env">Envoyer le rapport</button></div>');
+  el('ret').onclick = function () { etape(1); };
+  el('env').onclick = function () {
+    el('env').disabled = true;
+    var v = {}; Q1.concat(Q2, [['verse']]).forEach(function (q) { v[q[0]] = nb(B.v[q[0]]) || 0; }); v.explication = B.v.explication || ''; v.observations = B.v.observations || '';
+    var msg = { action: 'envoyer', envoi: code(), appareil: APPAREIL, code: B.code, mois: B.mois, v: v }; if (PHOTO) msg.fichier = PHOTO;
+    fileAjouter({ id: msg.envoi, t: Date.now(), code: B.code, nom: p.nom, libelle: B.libelle, msg: msg }).then(function () {
+      garder('brouillon', null); PHOTO = null;
+      vue('envoi', '<h1>Envoi en cours…</h1><p>Ne fermez pas la page. Avec un réseau faible, cela peut prendre une minute.</p>');
+      return envoiEnCours ? accueil() : vider();
+    });
+  };
+}
+
+/* ---------- Photo : réduite dans le téléphone pour un envoi léger ---------- */
+function champPhoto(t) { return '<div class="photo"><div id="phV"></div><input type="file" id="ph" accept="image/*,application/pdf"><label class="bt" for="ph" id="phB">' + t + '</label><div id="phE" class="aide" role="status"></div></div>'; }
+function montrerPhoto() { if (!el('phV')) return; el('phV').innerHTML = !PHOTO ? '' : PHOTO.mime === 'application/pdf' ? '<p><b>PDF joint</b></p>' : '<img alt="Photo du rapport" src="data:' + PHOTO.mime + ';base64,' + PHOTO.b64 + '">'; if (PHOTO) el('phB').textContent = 'Changer la photo'; }
+function brancherPhoto(ok) {
+  el('ph').onchange = function () {
+    var x = el('ph').files[0]; if (!x) return;
+    el('phE').textContent = 'Préparation de la photo…';
+    preparer(x).then(function (ph) { if (el('phE')) el('phE').textContent = ''; ok(ph); }, function (e) { if (el('phE')) el('phE').textContent = e.message; });
+    el('ph').value = '';
+  };
+}
+function octets64(blob) { return new Promise(function (ok, ko) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1]); }; r.onerror = function () { ko(new Error('Lecture impossible. Essayez une autre photo.')); }; r.readAsDataURL(blob); }); }
+function preparer(x) {
+  if (x.type === 'application/pdf') return x.size > 5 * 1024 * 1024 ? Promise.reject(new Error('Ce PDF est trop lourd (5 Mo au plus). Prenez plutôt une photo.')) : octets64(x).then(function (b) { return { mime: 'application/pdf', b64: b }; });
+  return new Promise(function (ok, ko) {
+    var u = URL.createObjectURL(x), i = new Image();
+    i.onerror = function () { URL.revokeObjectURL(u); ko(new Error('Cette image ne s\'ouvre pas. Prenez une nouvelle photo.')); };
+    i.onload = function () {
+      var k = Math.min(1, 1600 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(i.naturalWidth * k)); c.height = Math.max(1, Math.round(i.naturalHeight * k));
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(function (b) { b ? octets64(b).then(function (t) { ok({ mime: 'image/jpeg', b64: t }); }, ko) : ko(new Error('Photo illisible.')); }, 'image/jpeg', 0.72);
+    };
+    i.src = u;
+  });
+}
+
+/* ---------- Démarrage ---------- */
+(function () {
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(URL_APP)) { M.innerHTML = '<h1>Page pas encore reliée</h1><p>Le Secrétariat national doit compléter le fichier config.js.</p>'; return; }
+  if (!JETON) { M.innerHTML = '<h1>Lien incomplet</h1><p>Ouvrez cette page avec le lien complet envoyé par le Secrétariat national.</p>'; return; }
+  var pret = cfgValable();
+  if (pret) accueil();
+  charger().then(function () { if (!pret || ECRAN === 'accueil') accueil(); vider(); }, function (e) {
+    if (e.definitif) { vue('ferme', '<h1>Page indisponible</h1><p>' + esc(e.message) + '</p>'); return; }
+    if (!pret) { M.innerHTML = '<h1>Pas de connexion</h1><p>La première ouverture du mois a besoin du réseau. Ensuite, vous pourrez remplir le rapport même sans connexion.</p><button class="pri" id="re">Réessayer</button>'; el('re').onclick = function () { location.reload(); }; }
+  });
+})();
+</script>
+</body>
+</html>
