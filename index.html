@@ -125,6 +125,7 @@ function accueil(message) {
   var c = lire('paroisse', ''), p = par(c);
   if (!p) return choisir();
   return fileListe().then(function (file) {
+    if (ECRAN === 'ferme') return; // lien refusé pendant la lecture
     var mois = CFG.mois, h = '<h1>' + esc(p.nom) + '</h1><p>Rapport de <b>' + esc(mois.libelle) + '</b>, à envoyer avant le ' + jour(mois.echeance) + '.</p>' + (message ? '<div class="av mal">' + esc(message) + '</div>' : '');
     file.forEach(function (x) {
       var quoi = (x.msg.action === 'piece' ? 'Photo du rapport' : 'Rapport') + ' de ' + x.nom + ' (' + x.libelle + ')';
