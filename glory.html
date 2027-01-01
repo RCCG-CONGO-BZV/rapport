@@ -98,6 +98,7 @@ td:first-child,th:first-child{text-align:left}
   <button class="btn" id="bNext" type="button"></button>
 </div></div>
 
+<script src="glory-config.js"></script>
 <script>
 {
 const T = {
@@ -109,7 +110,7 @@ const T = {
     recuT: 'Rapport reçu', recuN: 'Reçu n°', corrTxt: "Une erreur ? Renvoyez le rapport : le nouvel envoi remplace l'ancien, qui reste gardé au National.", corr: 'Corriger et renvoyer',
     remp: n => `Ce rapport remplace l'envoi ${n}.`, jour: 'Jour', total: 'Total', tabO: 'Offrande', presTot: 'Présence totale (12 jours)', moy: 'Moyenne par jour', offT: 'Offrandes à verser au National',
     eParoisse: 'Choisissez votre paroisse.', eNom: 'Indiquez le nom de la personne qui envoie.', eJour: (j, d) => `Complétez le ${j} ${d} décembre (mettez 0 s'il n'y a pas eu de culte).`,
-    eConf: 'Cochez la confirmation pour envoyer.', eLien: "Ce lien est incomplet. Ouvrez le lien complet reçu du National (par WhatsApp ou e-mail).", eReseau: 'Connexion impossible. Vérifiez internet puis réessayez : votre saisie reste gardée sur ce téléphone.',
+    eConf: 'Cochez la confirmation pour envoyer.', eLien: "La page n'est pas encore reliée à l'application (fichier glory-config.js manquant). Prévenez le National.", eReseau: 'Connexion impossible. Vérifiez internet puis réessayez : votre saisie reste gardée sur ce téléphone.',
     eVide: "Aucune paroisse n'est encore enregistrée. Prévenez le National.",
     J: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'], mois: 'déc.' },
   en: { sous: 'RCCG Congo · parish report', charge: 'Loading…', paroisse: 'Parish', choisir: 'Choose your parish', nom: 'Name of the person sending', tel: 'Phone (optional)',
@@ -120,7 +121,7 @@ const T = {
     recuT: 'Report received', recuN: 'Receipt no.', corrTxt: 'A mistake? Send the report again: the new one replaces the old one, which the National keeps.', corr: 'Correct and send again',
     remp: n => `This report replaces ${n}.`, jour: 'Day', total: 'Total', tabO: 'Offering', presTot: 'Total attendance (12 days)', moy: 'Average per day', offT: 'Offering due to the National',
     eParoisse: 'Choose your parish.', eNom: 'Enter the name of the person sending.', eJour: (j, d) => `Complete ${j} ${d} December (enter 0 if there was no service).`,
-    eConf: 'Tick the confirmation to send.', eLien: 'This link is incomplete. Open the full link received from the National (WhatsApp or e-mail).', eReseau: 'Cannot connect. Check the internet and try again: your entries are kept on this phone.',
+    eConf: 'Tick the confirmation to send.', eLien: 'The page is not yet connected to the app (glory-config.js file missing). Please tell the National.', eReseau: 'Cannot connect. Check the internet and try again: your entries are kept on this phone.',
     eVide: 'No parish is registered yet. Please tell the National.',
     J: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], mois: 'Dec' }
 };
@@ -131,11 +132,8 @@ const store = { get(k) { try { return localStorage.getItem('glory_' + k); } catc
 let L = store.get('langue') === 'en' ? 'en' : 'fr';
 const t = k => T[L][k];
 
-/* lien : #s=<application>&k=<clé>, gardé sur le téléphone puis retiré de la barre d'adresse */
-const h = new URLSearchParams(location.hash.slice(1));
-if (h.get('s') && h.get('k')) { store.set('s', h.get('s')); store.set('k', h.get('k')); history.replaceState(null, '', location.pathname); }
-const S = store.get('s'), K = store.get('k');
-const API = S ? 'https://script.google.com/macros/s/' + encodeURIComponent(S) + '/exec' : '';
+/* adresse de l'application Google : fichier glory-config.js du même dépôt */
+const API = (window.GLORY_CONFIG && /^https:\/\/script\.google\.com\/\S+\/exec$/.test(window.GLORY_CONFIG.url || '')) ? window.GLORY_CONFIG.url : '';
 let appareil = store.get('appareil');
 if (!appareil) { appareil = Math.random().toString(36).slice(2, 12); store.set('appareil', appareil); }
 
@@ -248,7 +246,7 @@ $('bNext').onclick = () => {
     if (!$('conf').checked) return erreur('err2', t('eConf'));
     const l = lire(), b = $('bNext');
     b.disabled = true; b.textContent = t('envoi'); erreur('err2', '');
-    appel('POST', { a: 'envoyer', k: K, annee: D.annee, paroisse: $('par').value, par: $('nom').value.trim(), tel: $('tel').value.trim(), remarques: $('rem').value.trim(), appareil,
+    appel('POST', { a: 'envoyer', annee: D.annee, paroisse: $('par').value, par: $('nom').value.trim(), tel: $('tel').value.trim(), remarques: $('rem').value.trim(), appareil,
       jours: l.map(x => ({ date: x.j.date, hommes: x.h, femmes: x.f, enfants: x.c, offrande: x.j.offrande ? x.o : '' })) })
       .then(r => {
         store.set('paroisse', $('par').value); store.set('nom', $('nom').value.trim());
@@ -268,8 +266,8 @@ $('bRet').onclick = () => montrer('form');
 $('bCorr').onclick = () => { construire(true); montrer('form'); };
 
 traduire();
-if (!API || !K) fatal(t('eLien'));
-else appel('GET', { a: 'init', k: K }).then(d => {
+if (!API) fatal(t('eLien'));
+else appel('GET', { a: 'init' }).then(d => {
   D = d;
   if (!D.paroisses.length) return fatal(t('eVide'));
   construire(false); montrer('form');
